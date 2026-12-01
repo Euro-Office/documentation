@@ -137,13 +137,23 @@ The most common variables are listed below. For the full set, including the
 ```bash
 docker pull ghcr.io/euro-office/documentserver:latest
 docker exec {{ brand.package_path_name }} documentserver-prepare4shutdown.sh
+docker exec {{ brand.package_path_name }} service postgresql stop
 docker stop {{ brand.package_path_name }} && docker rm {{ brand.package_path_name }}
 # re-run with the same docker run command
 ```
 
-`docker stop` does not save open documents. `documentserver-prepare4shutdown.sh` saves
-all of them back to the storage and stops accepting new editing sessions, so run it before
-stopping or recreating the container. It can take a while with many open documents.
+`docker stop` does not save open documents. `documentserver-prepare4shutdown.sh` stops
+accepting new editing sessions, disconnects everyone still editing and waits for their
+documents to be saved back to the storage. It always waits at least 30 seconds. With the default
+settings it gives up if saving has not finished after about 30 minutes, and it prints
+`Done` in either case.
+
+The bundled PostgreSQL runs outside the container's process supervisor, so `docker stop`
+kills it instead of shutting it down. The next start then runs crash recovery, and on slow
+storage that can take longer than the 60 second start timeout, which leaves the container
+in a restart loop ([DocumentServer#476]({{ brand.repo }}/DocumentServer/issues/476)).
+Stopping it with `service postgresql stop` first avoids this. Skip that step when you use
+an external database (`DB_HOST`).
 
 ## Uninstalling
 
