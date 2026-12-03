@@ -41,4 +41,4 @@ unused config keys.
 
 ## Licence
 
-Documentation is licensed under [CC BY-SA 4.0](LICENSE), code (`main.py`, `Makefile`, `overrides/`, workflows) under AGPL-3.0-only, see `REUSE.toml`. The Euro-Office name and logos in `docs/assets/` are trademarks; the licence grants no trademark rights (CC BY-SA 4.0 section 2(b)(2)).
+Documentation is licensed under [CC BY-SA 4.0](LICENSE). Code is under AGPL-3.0-only unless a file says otherwise; `REUSE.toml` has the exact mapping. Code snippets in the documentation (fenced code blocks) are also available under [0BSD](https://spdx.org/licenses/0BSD.html); you may use them under either licence, so you can copy them into your own scripts and configurations without attribution. The Euro-Office name and logos in `docs/assets/` are trademarks; the licence grants no trademark rights (CC BY-SA 4.0 section 2(b)(2)).
