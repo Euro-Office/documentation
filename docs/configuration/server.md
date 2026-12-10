@@ -226,7 +226,9 @@ These control how the Document Server fetches documents from storage such as Nex
 | Variable | Default | Description |
 |---|---|---|
 | `DS_LOG_LEVEL` | `WARN` | log4js level for the default category, for example `ERROR`, `WARN`, `INFO`, or `DEBUG` |
-| `PLUGINS_ENABLED` | `true` | Enable editor plugins |
+| `PLUGINS_ENABLED` | `true` | Allow the plugin store downloads below. `false` turns both off |
+| `PLUGINS_UPDATE_ON_START` | `false` | Update the [bundled plugins](plugins.md#bundled-plugins) from the plugin store on every start |
+| `PLUGINS_INSTALL` | unset | Comma-separated store names, `.plugin` URLs, or paths to install on every start. See [Plugins](plugins.md#docker) |
 | `GENERATE_FONTS` | `true` | Regenerate the font cache on startup |
 | `ADMINPANEL_ENABLED` | `false` | Start the administration panel service |
 | `EXAMPLE_ENABLED` | `false` | Start the bundled example application at `/example/`. Do not enable it on a public instance |
