@@ -43,17 +43,8 @@ not listed as a plugin.
 
 ## Bundled plugins
 
-!!! warning "Not yet in the released image"
-
-    Bundling plugins into the image is planned but not released yet. Current
-    images ship an empty `sdkjs-plugins` directory without the `v1` helper
-    scripts. Until bundling lands, mount the `v1` folder from the
-    [plugins repository]({{ brand.repo }}/plugins/tree/main/sdkjs-plugins/v1)
-    next to your plugins, the same way as a plugin folder (see
-    [Docker](#docker)).
-
-The image will include the helper scripts and a small curated set of plugins
-from the [{{ brand.name }} plugins repository]({{ brand.repo }}/plugins):
+Images and packages include the helper scripts and a small curated set of
+plugins from the [{{ brand.name }} plugins repository]({{ brand.repo }}/plugins):
 
 | Plugin | Purpose |
 |---|---|
@@ -66,41 +57,32 @@ All bundled plugins are visual plugins: they appear in the **Plugins** tab and
 only run when a user opens them. The editors never load plugins from external
 hosts such as `onlyoffice.github.io`.
 
-The same names are listed in `sdkjs-plugins/plugin-list-default.json`. On
-startup (Docker, `PLUGINS_ENABLED=true` by default) and on package install or
-upgrade, the server runs the [plugin manager](#plugin-manager) with this list
-to update these plugins from the plugin store. Set `PLUGINS_ENABLED=false` to
-skip this, for example on servers without internet access. On Debian and
-Ubuntu the package asks the same question through debconf
-(`ds/plugins-enabled`).
+The same names are listed in `sdkjs-plugins/plugin-list-default.json`. The
+server works without internet access: nothing is downloaded on startup unless
+you ask for it.
+
+- **Docker**: set `PLUGINS_UPDATE_ON_START=true` to update the bundled plugins
+  from the plugin store on every start, and `PLUGINS_INSTALL` to install more
+  plugins (see [Docker](#docker)). `PLUGINS_ENABLED=false` turns both off.
+- **Packages**: on install or upgrade, the package runs the
+  [plugin manager](#plugin-manager) with this list to update the bundled
+  plugins from the plugin store. On Debian and Ubuntu, turn this off with the
+  debconf question `ds/plugins-enabled`.
 
 ## Adding a plugin
 
 Plugins that are not bundled, except Zotero, are published as `.plugin` files
-on the [releases page]({{ brand.repo }}/plugins/releases) of the plugins
+on the [releases page]({{ brand.repo }}/plugins/releases/latest) of the plugins
 repository. Zotero is only available from source in
 [`sdkjs-plugins/content/zotero`]({{ brand.repo }}/plugins/tree/main/sdkjs-plugins/content/zotero).
 A `.plugin` file is a zip archive of the plugin folder. Plugins from other
 sources work the same way as long as they follow the
 [migration notes](../development/plugins.md#migrating-an-existing-plugin).
 
-!!! note "Release files not published yet"
-
-    The release workflow for `.plugin` files is still being set up. Until the
-    first release, take the plugin folder from
-    [`sdkjs-plugins/content`]({{ brand.repo }}/plugins/tree/main/sdkjs-plugins/content)
-    in the plugins repository.
-
 Before adding a plugin, check the [security notes](#security) and the external
 services listed in [Available plugins](../integration/plugins.md).
 
 ### Plugin manager
-
-!!! warning "Not yet in the released image"
-
-    The plugin manager and its plugin store are being set up. Current images
-    do not include the script yet, and current packages still use the
-    ONLYOFFICE store.
 
 `documentserver-pluginsmanager.sh` installs, updates, and removes plugins by
 name. It reads the plugin list from the
@@ -117,9 +99,12 @@ documentserver-pluginsmanager.sh --update-all
 documentserver-pluginsmanager.sh --remove="ocr"
 ```
 
-`--install` also takes a path or URL to a `.plugin` file. To use another
-store, pass `--marketplace="<store URL>;<repository URL>"`. The script
-restarts the document service when it is done; add `-r false` to skip that.
+`--install` also takes a path or URL to a `.plugin` file. It needs access to
+the plugin store even then, and without it installs nothing. Offline, unpack
+the plugin as described below. A store name always installs the latest
+release. To use another store, pass
+`--marketplace="<store URL>;<repository URL>"`. The script restarts the
+document service when it is done; add `-r false` to skip that.
 
 In Docker, plugins installed this way live in the container and are lost when
 it is recreated. Mount them as described below to keep them.
@@ -179,7 +164,46 @@ unzip ocr.plugin -d /srv/{{ brand.package_path_name }}/plugins/ocr
 Add one volume line per plugin. The plugin stays on the host, so it survives
 container upgrades. No registration step is needed: once the container is
 running, the plugin is listed at `/plugins.json` and appears in the **Plugins**
-tab.
+tab. A folder mounted under the name of a bundled plugin replaces it; do not
+combine that with `PLUGINS_UPDATE_ON_START=true`, which tries to update the
+bundled plugin in place.
+
+With internet access, the container can install plugins on every start
+instead. Set `PLUGINS_INSTALL` to a comma-separated list of store names,
+`.plugin` URLs, or paths to `.plugin` files mounted into the container:
+
+```bash
+-e PLUGINS_INSTALL="ocr, {{ brand.repo }}/plugins/releases/download/v0.1.0/languagetool.plugin"
+```
+
+A store name always installs the latest release. Pin a release URL to keep the
+version fixed.
+
+### AI plugin
+
+The AI plugin is not bundled: it is a background plugin, so once installed it
+starts for every user, and it sends prompts and document content to the
+providers configured in it. Install it only if you want AI features for all
+users of the server.
+
+=== "Docker"
+
+    ```bash
+    -e PLUGINS_INSTALL={{ brand.repo }}/plugins/releases/download/v0.1.0/ai.plugin
+    ```
+
+    Offline, unpack `ai.plugin` on the host and mount the folder as described
+    above.
+
+=== "Package install"
+
+    ```bash
+    sudo documentserver-pluginsmanager.sh --install=ai
+    ```
+
+Users then add a provider and models in the plugin's settings. The
+administration panel has its own copy of the AI settings, which does not
+support tool calling yet ([server#80]({{ brand.repo }}/server/issues/80)).
 
 ### Plugins hosted elsewhere
 
@@ -227,8 +251,11 @@ const config = {
 ```
 
 On a package install you can set the same list for all editors in `local.json`
-under `services.CoAuthoring.plugins.autostart` (see
-[Server configuration](server.md)).
+(see [Server configuration](server.md)):
+
+```json
+{"services": {"CoAuthoring": {"plugins": {"autostart": ["asc.{8f1c2b9e-3d4a-4e6f-9b7c-1a2d3e4f5a6b}"]}}}}
+```
 
 Some plugins start without being configured:
 

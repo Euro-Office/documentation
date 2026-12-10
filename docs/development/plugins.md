@@ -27,6 +27,10 @@ hello/
     └── icon@2x.png
 ```
 
+The icons are small PNGs, `icon@2x.png` at twice the size of `icon.png`. The
+bundled plugins use 28 x 28 and 56 x 56 pixels, see for example
+[highlightcode]({{ brand.repo }}/plugins/tree/main/sdkjs-plugins/content/highlightcode/resources/light).
+
 ### `config.json`
 
 ```json
@@ -94,10 +98,6 @@ plugin installed in `sdkjs-plugins/<name>/` loads them with `../v1/`.
       oParagraph.AddText("Hello from a plugin!");
       oDocument.InsertContent([oParagraph]);
     }, true);
-  };
-
-  window.Asc.plugin.button = function () {
-    this.executeCommand("close", "");
   };
 })(window);
 ```
