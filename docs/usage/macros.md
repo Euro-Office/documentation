@@ -24,7 +24,7 @@ Macros are stored in the file, so whoever opens the file gets them too.
 | **Copy** | Duplicates the selected macro. |
 | **Rename** | Renames the selected macro. |
 | **Delete** | Removes the selected macro. |
-| **Autostart** | Runs the macro each time the file is opened (see [Running macros when a file opens](#running-macros-when-a-file-opens)). |
+| **Autostart** (checkbox) | When ticked, the macro runs each time the file is opened (see [Running macros when a file opens](#running-macros-when-a-file-opens)). |
 | **Undo** / **Redo** | Undo or redo changes in the code. |
 
 The AI menu (the wand icon) offers **Create from description** and **Convert
@@ -45,7 +45,13 @@ A new macro starts with an empty function:
 ```
 
 Write your code between the braces and click **Run**. Every macro gets the
-editor's API through the `Api` object.
+editor's API through the `Api` object. `App` and `ThisApplication` are other
+names for the same object, and depending on the editor there is also
+`ThisDocument`, `ThisPresentation` or `ThisWorkbook`.
+
+Macros run in JavaScript strict mode. Declare your variables with `var`, `let`
+or `const`: assigning to a variable that was never declared throws an error
+and stops the macro.
 
 ### Document editor
 
@@ -185,6 +191,10 @@ breakpoint only stops when the developer tools are open:
   open the developer tools, then click **Debug**.
 
 You can also add `debugger;` anywhere in your own code.
+
+If a macro does nothing, look in the developer tools console. When a macro
+throws an error, the editor stops it and writes the error there; nothing is
+shown in the editor itself.
 
 ## API reference
 
