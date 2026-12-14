@@ -64,7 +64,7 @@ bundled plugins use 28 x 28 and 56 x 56 pixels, see for example
 `isVisual: false` makes this a plugin without its own window: it runs its code
 and closes. `EditorsSupport` lists the editors that offer the plugin (`word`,
 `cell`, `slide`, `pdf`). The icons are shown on the button in the **Plugins**
-tab; use 20 x 20 and 40 x 40 pixel PNGs.
+tab.
 
 ### `index.html`
 
@@ -119,7 +119,7 @@ services:
   eo:
     volumes:
       - /path/to/hello:/var/www/{{ brand.package_path_name }}/documentserver/sdkjs-plugins/hello:ro
-      # Only needed until the image ships the helpers:
+      # Released images do not ship the v1 helpers yet:
       - /path/to/plugins/sdkjs-plugins/v1:/var/www/{{ brand.package_path_name }}/documentserver/sdkjs-plugins/v1:ro
 ```
 
@@ -138,11 +138,10 @@ your folder; reload the editor to pick them up. Changes to `config.json` and
 newly added plugins are listed at `/plugins.json` within five minutes, or
 immediately after `docker compose restart eo`.
 
-!!! note "Helper scripts"
-
-    Current images do not ship `sdkjs-plugins/v1` yet. Mount the folder from a
-    checkout of the [plugins repository]({{ brand.repo }}/plugins) as shown
-    above.
+The second volume mounts the `v1` helpers from a checkout of the
+[plugins repository]({{ brand.repo }}/plugins). Released images, up to
+v9.3.9-rc.2, do not include them (see
+[Bundled plugins](../configuration/plugins.md#bundled-plugins)).
 
 ### Without a local document server
 
