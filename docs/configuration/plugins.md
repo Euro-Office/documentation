@@ -1,7 +1,7 @@
 # Plugins
 
 Plugins extend the {{ brand.name }} editors with extra panels and tools. This
-page covers what ships with the server, how to add or hide plugins, and what to
+page covers what will ship with the server, how to add or hide plugins, and what to
 consider before enabling a plugin. To write your own plugin, see
 [Plugin development](../development/plugins.md). For the list of plugins and
 the services they contact, see [Available plugins](../integration/plugins.md).
@@ -43,7 +43,16 @@ not listed as a plugin.
 
 ## Bundled plugins
 
-Images and packages include the helper scripts and a small curated set of
+!!! note "Not released yet"
+
+    Bundled plugins, the helper scripts in the image, the
+    [plugin manager](#plugin-manager), `PLUGINS_UPDATE_ON_START`, and
+    `PLUGINS_INSTALL` come with a later release. Released images and
+    packages, up to v9.3.9-rc.2, ship none of them. Until then, add plugins by
+    [mounting them](#docker), and mount the `v1` helpers as shown in
+    [Plugin development](../development/plugins.md#development-loop).
+
+Images and packages will include the helper scripts and a small curated set of
 plugins from the [{{ brand.name }} plugins repository]({{ brand.repo }}/plugins):
 
 | Plugin | Purpose |
@@ -61,12 +70,12 @@ The same names are listed in `sdkjs-plugins/plugin-list-default.json`. The
 server works without internet access: nothing is downloaded on startup unless
 you ask for it.
 
-- **Docker**: set `PLUGINS_UPDATE_ON_START=true` to update the bundled plugins
-  from the plugin store on every start, and `PLUGINS_INSTALL` to install more
-  plugins (see [Docker](#docker)). `PLUGINS_ENABLED=false` turns both off.
-- **Packages**: on install or upgrade, the package runs the
+- **Docker**: setting `PLUGINS_UPDATE_ON_START=true` will update the bundled plugins
+  from the plugin store on every start, and `PLUGINS_INSTALL` will install more
+  plugins (see [Docker](#docker)). `PLUGINS_ENABLED=false` will turn both off.
+- **Packages**: on install or upgrade, the package will run the
   [plugin manager](#plugin-manager) with this list to update the bundled
-  plugins from the plugin store. On Debian and Ubuntu, turn this off with the
+  plugins from the plugin store. On Debian and Ubuntu, this can be turned off with the
   debconf question `ds/plugins-enabled`.
 
 ## Adding a plugin
@@ -83,6 +92,9 @@ Before adding a plugin, check the [security notes](#security) and the external
 services listed in [Available plugins](../integration/plugins.md).
 
 ### Plugin manager
+
+The plugin manager is not released yet, see
+[Bundled plugins](#bundled-plugins).
 
 `documentserver-pluginsmanager.sh` installs, updates, and removes plugins by
 name. It reads the plugin list from the
@@ -164,12 +176,16 @@ unzip ocr.plugin -d /srv/{{ brand.package_path_name }}/plugins/ocr
 Add one volume line per plugin. The plugin stays on the host, so it survives
 container upgrades. No registration step is needed: once the container is
 running, the plugin is listed at `/plugins.json` and appears in the **Plugins**
-tab. A folder mounted under the name of a bundled plugin replaces it; do not
-combine that with `PLUGINS_UPDATE_ON_START=true`, which tries to update the
-bundled plugin in place.
+tab. A folder mounted under the name of a bundled plugin replaces it. By
+default nothing touches it on startup. With `PLUGINS_UPDATE_ON_START=true`, the
+plugin manager matches plugins by the guid in `config.json`, not by folder
+name, and tries to replace yours when the store has a higher version. That
+fails on the read-only mount, and the container still starts with your
+version. To avoid it, keep the same guid with a version at least as high as
+the store's, or give your plugin its own guid.
 
-With internet access, the container can install plugins on every start
-instead. Set `PLUGINS_INSTALL` to a comma-separated list of store names,
+Once the plugin manager is released, a container with internet access can
+install plugins on every start instead. Set `PLUGINS_INSTALL` to a comma-separated list of store names,
 `.plugin` URLs, or paths to `.plugin` files mounted into the container:
 
 ```bash

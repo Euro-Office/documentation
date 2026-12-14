@@ -7,28 +7,23 @@ how to install, autostart, or hide them, see
 [Plugin development](../development/plugins.md).
 
 There is no plugin store inside the editors. Plugins are installed by the
-administrator of the document server, for example with the
-[plugin manager](../configuration/plugins.md#plugin-manager). All plugins
-below except DeepL, Translator, Thesaurus, and Zotero are available there by
-name.
+administrator of the document server. Once the
+[plugin manager](../configuration/plugins.md#plugin-manager) is released, all
+plugins below except DeepL, Translator, Thesaurus, and Zotero will be
+available there by name.
 
 ## {{ brand.name }} plugins
 
 These plugins are maintained in the
 [{{ brand.name }} plugins repository]({{ brand.repo }}/plugins), a snapshot of
-the ONLYOFFICE plugins. Bundled plugins ship with the server image; the others,
-except Zotero, are published as `.plugin` files on the
-[releases page]({{ brand.repo }}/plugins/releases). Zotero is only available
-from source in
+the ONLYOFFICE plugins. All of them except Zotero are published as `.plugin`
+files on the [releases page]({{ brand.repo }}/plugins/releases). Zotero is only
+available from source in
 [`sdkjs-plugins/content/zotero`]({{ brand.repo }}/plugins/tree/main/sdkjs-plugins/content/zotero).
+The plugins marked as bundled will ship with the server image once bundling is
+released (see [Bundled plugins](../configuration/plugins.md#bundled-plugins)).
 
-!!! note "Work in progress"
-
-    Bundling and the `.plugin` releases are not released yet. See
-    [Bundled plugins](../configuration/plugins.md#bundled-plugins) for the
-    current state.
-
-| Plugin | What it does | Bundled | External services contacted | License |
+| Plugin | What it does | Bundled (planned) | External services contacted | License |
 |---|---|---|---|---|
 | Highlight code | Insert source code with syntax highlighting | Yes | None | Apache-2.0 |
 | Photo editor | Crop, resize, and apply effects to images | Yes | None | Apache-2.0 |
