@@ -1602,8 +1602,8 @@ file on the left and shows the selected macro's code on the right.</p>
 <td>Removes the selected macro.</td>
 </tr>
 <tr>
-<td><strong>Autostart</strong></td>
-<td>Runs the macro each time the file is opened (see <a href="#running-macros-when-a-file-opens">Running macros when a file opens</a>).</td>
+<td><strong>Autostart</strong> (checkbox)</td>
+<td>When ticked, the macro runs each time the file is opened (see <a href="#running-macros-when-a-file-opens">Running macros when a file opens</a>).</td>
 </tr>
 <tr>
 <td><strong>Undo</strong> / <strong>Redo</strong></td>
@@ -1623,7 +1623,12 @@ disabled.</p>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">})();</span>
 </span></code></pre></div>
 <p>Write your code between the braces and click <strong>Run</strong>. Every macro gets the
-editor's API through the <code>Api</code> object.</p>
+editor's API through the <code>Api</code> object. <code>App</code> and <code>ThisApplication</code> are other
+names for the same object, and depending on the editor there is also
+<code>ThisDocument</code>, <code>ThisPresentation</code> or <code>ThisWorkbook</code>.</p>
+<p>Macros run in JavaScript strict mode. Declare your variables with <code>var</code>, <code>let</code>
+or <code>const</code>: assigning to a variable that was never declared throws an error
+and stops the macro.</p>
 <h3 id="document-editor">Document editor<a class="headerlink" href="#document-editor" title="Permanent link">&para;</a></h3>
 <p>Add a bold paragraph at the end of the document:</p>
 <div class="language-javascript highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">(</span><span class="kd">function</span><span class="p">()</span>
@@ -1731,6 +1736,9 @@ breakpoint only stops when the developer tools are open:</p>
   open the developer tools, then click <strong>Debug</strong>.</li>
 </ul>
 <p>You can also add <code>debugger;</code> anywhere in your own code.</p>
+<p>If a macro does nothing, look in the developer tools console. When a macro
+throws an error, the editor stops it and writes the error there; nothing is
+shown in the editor itself.</p>
 <h2 id="api-reference">API reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h2>
 <p>The objects and methods available to macros are documented in the JSDoc
 comments of the editors' API (<code>word/apiBuilder.js</code>, <code>cell/apiBuilder.js</code> and
