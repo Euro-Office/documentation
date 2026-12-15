@@ -24,7 +24,7 @@
     
     
       
-        <title>Plugins - Euro-Office</title>
+        <title>Available plugins - Euro-Office</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#plugins" class="md-skip">
+        <a href="#available-plugins" class="md-skip">
           Skip to content
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Plugins
+              Available plugins
             
           </span>
         </div>
@@ -870,7 +870,7 @@
         
   
   <span class="md-ellipsis">
-    Installing plugins
+    Plugins
   </span>
   
 
@@ -1107,7 +1107,7 @@
           
   
   <span class="md-ellipsis">
-    Plugins
+    Available plugins
   </span>
   
 
@@ -1118,7 +1118,7 @@
         
   
   <span class="md-ellipsis">
-    Plugins
+    Available plugins
   </span>
   
 
@@ -1140,9 +1140,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#maintained-plugins" class="md-nav__link">
+  <a href="#euro-office-plugins" class="md-nav__link">
     <span class="md-ellipsis">
-      Maintained plugins
+      Euro-Office plugins
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      Community plugins
     </span>
   </a>
   
@@ -1172,6 +1181,8 @@
   
     
     
+      
+        
       
         
       
@@ -1261,6 +1272,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../development/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plugin development
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../development/contributing/" class="md-nav__link">
         
   
@@ -1309,9 +1341,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#maintained-plugins" class="md-nav__link">
+  <a href="#euro-office-plugins" class="md-nav__link">
     <span class="md-ellipsis">
-      Maintained plugins
+      Euro-Office plugins
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      Community plugins
     </span>
   </a>
   
@@ -1348,17 +1389,131 @@
   
 
 
-<h1 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h1>
+<h1 id="available-plugins">Available plugins<a class="headerlink" href="#available-plugins" title="Permanent link">&para;</a></h1>
 <p>Plugins extend the Euro-Office editors with additional panels, tools, and
-integrations. The plugins below are currently maintained and known to work with
-Euro-Office. For how to install one on the server, see
-<a href="../../configuration/plugins/">Installing plugins</a>.</p>
-<div class="admonition info">
-<p class="admonition-title">Plugin directory coming soon</p>
-<p>We plan to set up a dedicated plugin directory to make plugins easier to
-discover and install. Until then, this page tracks the maintained plugins.</p>
-</div>
-<h2 id="maintained-plugins">Maintained plugins<a class="headerlink" href="#maintained-plugins" title="Permanent link">&para;</a></h2>
+integrations. The plugins below are known to work with Euro-Office. For
+how to install, autostart, or hide them, see
+<a href="../../configuration/plugins/">Plugins</a>. To build your own, see
+<a href="../../development/plugins/">Plugin development</a>.</p>
+<p>There is no plugin store inside the editors. Plugins are installed by the
+administrator of the document server. Once the
+<a href="../../configuration/plugins/#plugin-manager">plugin manager</a> is released, all
+plugins below except DeepL, Translator, Thesaurus, and Zotero will be
+available there by name.</p>
+<h2 id="euro-office-plugins">Euro-Office plugins<a class="headerlink" href="#euro-office-plugins" title="Permanent link">&para;</a></h2>
+<p>These plugins are maintained in the
+<a href="https://github.com/Euro-Office/plugins">Euro-Office plugins repository</a>, a snapshot of
+the ONLYOFFICE plugins. All of them except Zotero are published as <code>.plugin</code>
+files on the <a href="https://github.com/Euro-Office/plugins/releases">releases page</a>. Zotero is only
+available from source in
+<a href="https://github.com/Euro-Office/plugins/tree/main/sdkjs-plugins/content/zotero"><code>sdkjs-plugins/content/zotero</code></a>.
+The plugins marked as bundled will ship with the server image once bundling is
+released (see <a href="../../configuration/plugins/#bundled-plugins">Bundled plugins</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>What it does</th>
+<th>Bundled (planned)</th>
+<th>External services contacted</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Highlight code</td>
+<td>Insert source code with syntax highlighting</td>
+<td>Yes</td>
+<td>None</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Photo editor</td>
+<td>Crop, resize, and apply effects to images</td>
+<td>Yes</td>
+<td>None</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Doc2md</td>
+<td>Convert the document to Markdown or HTML</td>
+<td>Yes</td>
+<td>None</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>Edit the document as HTML and paste it back</td>
+<td>Yes</td>
+<td>None</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Zotero</td>
+<td>Insert citations and bibliographies from a Zotero library. Source only, not in releases or the plugin manager</td>
+<td>No</td>
+<td>Zotero API (<code>api.zotero.org</code>), citation styles from <code>zotero.org</code></td>
+<td>AGPL-3.0</td>
+</tr>
+<tr>
+<td>Mendeley</td>
+<td>Insert citations and bibliographies from a Mendeley library</td>
+<td>No</td>
+<td>Mendeley API (<code>api.mendeley.com</code>), citation styles from <code>zotero.org</code> and <code>raw.githubusercontent.com</code></td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>Recognize text in images and insert it</td>
+<td>No</td>
+<td>OCR engine and language data from <code>cdn.jsdelivr.net</code>. Images are processed in the browser</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>DeepL</td>
+<td>Translate the selected text with DeepL</td>
+<td>No</td>
+<td>DeepL API, through the ONLYOFFICE proxy <code>plugins-services.onlyoffice.com</code></td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Translator</td>
+<td>Translate the selected text with Google Translate</td>
+<td>No</td>
+<td>Google Translate</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Thesaurus</td>
+<td>Find synonyms and antonyms</td>
+<td>No</td>
+<td>Big Huge Thesaurus (<code>words.bighugelabs.com</code>)</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>LanguageTool</td>
+<td>Check spelling, grammar, and style</td>
+<td>No</td>
+<td>LanguageTool API (<code>api.languagetoolplus.com</code>)</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Chat with and run tasks through a language model</td>
+<td>No</td>
+<td>The AI providers the user configures (for example OpenAI, Anthropic, Mistral, or a local Ollama)</td>
+<td>AGPL-3.0</td>
+</tr>
+</tbody>
+</table>
+<p>The license column refers to the plugin's own code. Third-party libraries
+included in a plugin keep their own licenses, listed in the plugin's
+<code>licenses/</code> folder. The AI plugin is a background plugin: when installed on
+the server it starts for every user (see
+<a href="../../configuration/plugins/#starting-plugins-automatically">Starting plugins automatically</a>).</p>
+<p>Further plugins from the repository, such as Word counter or Draw.io, are also
+available as <code>.plugin</code> files but have not been reviewed for Euro-Office.</p>
+<h2 id="community-plugins">Community plugins<a class="headerlink" href="#community-plugins" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>

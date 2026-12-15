@@ -1095,7 +1095,7 @@
         
   
   <span class="md-ellipsis">
-    Installing plugins
+    Plugins
   </span>
   
 
@@ -1318,7 +1318,7 @@
         
   
   <span class="md-ellipsis">
-    Plugins
+    Available plugins
   </span>
   
 
@@ -1343,6 +1343,8 @@
   
     
     
+      
+        
       
         
       
@@ -1416,6 +1418,27 @@
   
   <span class="md-ellipsis">
     Building from source
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plugin development
   </span>
   
 
@@ -2178,7 +2201,17 @@ configuration when <code>METRICS_ENABLED=true</code>.</p>
 <tr>
 <td><code>PLUGINS_ENABLED</code></td>
 <td><code>true</code></td>
-<td>Enable editor plugins</td>
+<td>Allow the plugin store downloads below. <code>false</code> turns both off. Not released yet</td>
+</tr>
+<tr>
+<td><code>PLUGINS_UPDATE_ON_START</code></td>
+<td><code>false</code></td>
+<td>Update the <a href="../plugins/#bundled-plugins">bundled plugins</a> from the plugin store on every start. Not released yet</td>
+</tr>
+<tr>
+<td><code>PLUGINS_INSTALL</code></td>
+<td>unset</td>
+<td>Comma-separated store names, <code>.plugin</code> URLs, or paths to install on every start. Not released yet, see <a href="../plugins/#docker">Plugins</a></td>
 </tr>
 <tr>
 <td><code>GENERATE_FONTS</code></td>
