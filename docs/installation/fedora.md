@@ -14,28 +14,21 @@ This guide covers installing Euro-Office Document Server on Fedora 41 or later f
 
 ## Step 1 — Install prerequisites
 
-Enable the RabbitMQ packagecloud repository:
-
-```bash
-curl -1sLf 'https://packagecloud.io/rabbitmq/rabbitmq-server/script.rpm.sh' | sudo bash
-```
-
-Install all prerequisites:
+Install all prerequisites (Fedora ships RabbitMQ in its own repositories):
 
 ```bash
 sudo dnf install -y \
   postgresql-server postgresql postgresql-contrib \
   valkey \
   rabbitmq-server \
-  nginx \
-  supervisor
+  nginx
 ```
 
 Initialize PostgreSQL, then start and enable all services:
 
 ```bash
 sudo postgresql-setup --initdb
-sudo systemctl enable --now postgresql valkey rabbitmq-server nginx supervisor
+sudo systemctl enable --now postgresql valkey rabbitmq-server nginx
 ```
 
 ## Step 2 — Configure PostgreSQL authentication
