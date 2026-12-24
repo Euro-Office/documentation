@@ -27,4 +27,4 @@ brand:
   image: ghcr.io/euro-office/documentserver
   url: https://github.com/Euro-Office
   repo: https://github.com/Euro-Office
-  docs_url: https://docs.euro-office.com
+  docs_url: https://euro-office.github.io/documentation/

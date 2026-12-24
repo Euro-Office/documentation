@@ -6,7 +6,7 @@
 
 site_name: !ENV [BRAND_NAME, 'Euro-Office']
 site_description: !ENV [BRAND_TAGLINE, 'Your sovereign office']
-site_url: !ENV [BRAND_DOCS_URL, 'https://docs.euro-office.com']
+site_url: !ENV [BRAND_DOCS_URL, 'https://euro-office.github.io/documentation/']
 repo_url: !ENV [BRAND_REPO_URL, 'https://github.com/Euro-Office/documentation']
 repo_name: !ENV [BRAND_REPO_NAME, 'Euro-Office/documentation']
 edit_uri: edit/main/docs/
