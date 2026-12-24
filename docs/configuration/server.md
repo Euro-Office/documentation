@@ -58,7 +58,7 @@ openssl rand -hex 32
 Restart the server to apply changes:
 
 ```bash
-sudo supervisorctl restart all
+sudo systemctl restart ds-docservice ds-converter
 ```
 
 ## Common settings
