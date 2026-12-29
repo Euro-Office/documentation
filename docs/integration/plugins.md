@@ -52,6 +52,7 @@ available as `.plugin` files but have not been reviewed for {{ brand.name }}.
 | Plugin | Maintainer | License | Description |
 |---|---|---|---|
 | [MetaVox editor plugin](https://github.com/Rikdekker/metavox-editor-plugin) | Rik Dekker (community) | AGPL-3.0 | Displays and edits [MetaVox](https://github.com/Rikdekker/metavox-editor-plugin) document metadata in a right-side panel while editing documents. Requires the Nextcloud MetaVox app and the Nextcloud connector. |
+| [Zotero for {{ brand.name }}](https://github.com/berlinstold/euro-office-zotero-plugin) | BerlinStold (community) | AGPL-3.0-or-later | Inserts Zotero citations and bibliographies in text documents, using the Zotero app on the user's computer or an account on zotero.org. Browse your libraries directly within {{ brand.name }}. Background plugin: once installed on the server, it starts for every user. Contacts `api.zotero.org` when used without the app and `zotero.org` for additional citation styles. |
 
 !!! tip "Community plugins welcome"
 
