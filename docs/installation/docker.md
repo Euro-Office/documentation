@@ -100,7 +100,7 @@ the environment variables on every start, so configure it through those instead.
 `/var/www/{{ brand.package_path_name }}/Data` holds state the container creates at run time and is easy to
 overlook, because it is a separate tree from `/var/lib/{{ brand.package_path_name }}/documentserver`:
 
-- `runtime.json` — the administration panel password and any settings changed at run time
+- `runtime.json` — the administration panel password and any settings changed at run time, such as the [fonts to use for missing ones](../configuration/fonts.md#replacing-missing-fonts)
 - `.private/jwt_secret` — only created when `JWT_SECRET` is not supplied
 - `.private/secure_link_secret` — only created when `SECURE_LINK_SECRET` is not supplied
 - `wopi_private.key` and `wopi_public.key` — only created when `WOPI_ENABLED=true`

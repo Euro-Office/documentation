@@ -20,7 +20,7 @@ docker exec {{ brand.package_path_name }} documentserver-jwt-status.sh
 |---|---|
 | `documentserver-configure.sh` | Configure the database, message broker, Redis, JWT, and port. Package install only |
 | `documentserver-jwt-status.sh` | Print the current JWT enabled state, secret, and header |
-| `documentserver-generate-allfonts.sh` | Regenerate the font cache. See [Custom fonts](fonts.md) |
+| `documentserver-generate-allfonts.sh` | Regenerate the font cache and apply [font replacements](fonts.md#replacing-missing-fonts). See [Custom fonts](fonts.md) |
 | `documentserver-pluginsmanager.sh` | Install, update, and remove editor plugins. Not released yet, see [Plugins](plugins.md#plugin-manager) |
 | `documentserver-flush-cache.sh` | Bump the cache tag so browsers reload editor assets |
 | `documentserver-update-securelink.sh` | Set or rotate the nginx secure-link secret |
