@@ -137,6 +137,5 @@ Then regenerate the fonts:
 
 ### Limits
 
-- PDF files that are opened in the editor do not use the list for fonts that are not embedded in them.
 - With several document servers, each one has its own list. Put the same file and fonts on all of them.
 - The admin panel and Nextcloud cannot manage fonts in multi-tenant mode.
